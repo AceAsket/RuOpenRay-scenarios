@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "RuOpenRay scenarios",
-  "version": "2026-12-02-openai-claude",
+  "version": "2026-12-03-routing-audit",
   "description": "Official updateable routing scenarios for RuOpenRay.",
   "scenarios": {
     "ruMinimal": {
@@ -43,18 +43,25 @@
           "type": "field",
           "outboundTag": "proxy",
           "domain": [
+            "geosite:discord",
             "domain:discord.com",
             "domain:discord.gg",
             "domain:discord.media",
             "domain:discordapp.com",
             "domain:discordapp.net",
+            "domain:discord.co",
+            "domain:discord.gift",
+            "domain:discord.gifts",
+            "domain:discord.new",
+            "domain:discord.tools",
+            "domain:discordcdn.com",
+            "domain:dis.gd",
+            "domain:discordstatus.com",
+            "domain:discord-activities.com",
+            "domain:discordsays.com",
             "full:cdn.localizeapi.com",
             "domain:vencord.dev",
-            "domain:discord-attachments-uploads-prd.storage.googleapis.com",
-            "regexp:.*\\.discord\\.gg",
-            "regexp:.*\\.discord\\.media",
-            "regexp:.*\\.discordapp\\.com",
-            "regexp:.*\\.discordapp\\.net"
+            "domain:discord-attachments-uploads-prd.storage.googleapis.com"
           ]
         },
         {
@@ -106,12 +113,13 @@
     },
     "telegramFull": {
       "title": "Telegram полный",
-      "detail": "Домены Telegram, regexp-паттерны, MTProto IP и UDP для звонков.",
+      "detail": "geosite и домены Telegram, MTProto IP и UDP для звонков.",
       "rules": [
         {
           "type": "field",
           "outboundTag": "proxy",
           "domain": [
+            "geosite:telegram",
             "domain:telegram.org",
             "domain:t.me",
             "domain:telegra.ph",
@@ -122,9 +130,10 @@
             "domain:contest.com",
             "domain:graph.org",
             "domain:cdn-telegram.org",
-            "regexp:.*\\.telegram\\.org",
-            "regexp:.*\\.t\\.me",
-            "regexp:.*\\.telegra\\.ph"
+            "domain:telesco.pe",
+            "domain:telegram.space",
+            "domain:tg.dev",
+            "domain:fragment.com"
           ]
         },
         {
@@ -170,32 +179,30 @@
           "domain": [
             "geosite:meta",
             "domain:meta.com",
+            "domain:meta.ai",
             "domain:metacareers.com",
+            "domain:oculus.com",
+            "domain:oculuscdn.com",
             "geosite:facebook",
             "geosite:facebook-dev",
             "domain:facebook.com",
+            "domain:facebook.net",
             "domain:fb.com",
             "domain:fb.me",
             "domain:fbcdn.net",
             "domain:fbsbx.com",
             "domain:messenger.com",
             "domain:m.me",
-            "domain:connect.facebook.net",
-            "regexp:.*\\.facebook\\.com",
-            "regexp:.*\\.fbcdn\\.net",
-            "regexp:.*\\.messenger\\.com",
             "geosite:instagram",
             "domain:instagram.com",
             "domain:cdninstagram.com",
+            "domain:ig.me",
             "domain:threads.net",
-            "regexp:.*\\.instagram\\.com",
-            "regexp:.*\\.cdninstagram\\.com",
+            "domain:threads.com",
             "geosite:whatsapp",
             "domain:whatsapp.com",
             "domain:whatsapp.net",
-            "domain:wa.me",
-            "regexp:.*\\.whatsapp\\.com",
-            "regexp:.*\\.whatsapp\\.net"
+            "domain:wa.me"
           ]
         }
       ],
@@ -337,32 +344,29 @@
           "type": "field",
           "outboundTag": "proxy",
           "domain": [
-            "regexp:.*\\.microsoft\\.com",
-            "regexp:.*\\.windows\\.com",
-            "regexp:.*\\.live\\.com",
-            "regexp:.*\\.office\\.com",
-            "regexp:.*\\.office365\\.com",
-            "regexp:.*\\.microsoftstore\\.com",
-            "regexp:.*\\.xboxlive\\.com",
-            "regexp:.*\\.xboxservices\\.com",
-            "regexp:.*\\.azureedge\\.net",
-            "regexp:.*\\.msedge\\.net",
-            "regexp:.*\\.visualstudio\\.com",
-            "regexp:.*\\.trafficmanager\\.net",
-            "regexp:.*\\.mp\\.microsoft\\.com",
-            "regexp:.*\\.delivery\\.mp\\.microsoft\\.com",
-            "regexp:.*\\.windowsupdate\\.com",
-            "regexp:.*\\.update\\.microsoft\\.com",
-            "regexp:.*\\.download\\.windowsupdate\\.com",
-            "regexp:.*\\.do\\.dl\\.delivery\\.mp\\.microsoft\\.com",
-            "regexp:.*\\.dl\\.delivery\\.mp\\.microsoft\\.com",
-            "regexp:.*\\.storeedgefd\\.dsx\\.mp\\.microsoft\\.com",
-            "regexp:.*\\.login\\.live\\.com",
-            "regexp:.*\\.login\\.microsoftonline\\.com",
-            "regexp:.*\\.officecdn\\.microsoft\\.com",
-            "regexp:.*\\.sharepoint\\.com",
-            "regexp:.*\\.onedrive\\.live\\.com",
-            "regexp:.*\\.1drv\\.com"
+            "domain:microsoft.com",
+            "domain:windows.com",
+            "domain:windowsupdate.com",
+            "domain:live.com",
+            "domain:office.com",
+            "domain:office365.com",
+            "domain:microsoftstore.com",
+            "domain:xbox.com",
+            "domain:xboxlive.com",
+            "domain:xboxservices.com",
+            "domain:azureedge.net",
+            "domain:msedge.net",
+            "domain:visualstudio.com",
+            "domain:trafficmanager.net",
+            "domain:microsoftonline.com",
+            "domain:msauth.net",
+            "domain:msftauth.net",
+            "domain:msftconnecttest.com",
+            "domain:sharepoint.com",
+            "domain:1drv.com",
+            "domain:aka.ms",
+            "domain:sfx.ms",
+            "domain:bing.com"
           ]
         },
         {
@@ -372,8 +376,6 @@
             "13.64.0.0/11",
             "20.0.0.0/8",
             "40.64.0.0/10",
-            "51.0.0.0/8",
-            "52.0.0.0/8",
             "104.40.0.0/13",
             "150.171.0.0/16",
             "204.79.197.0/24"
@@ -395,8 +397,7 @@
           "domain": [
             "domain:intel.com",
             "domain:intel.ru",
-            "domain:intelcorp.scene7.com",
-            "regexp:.*\\.intel\\.com"
+            "domain:intelcorp.scene7.com"
           ]
         }
       ],
@@ -446,8 +447,7 @@
             "domain:speedtestcdn.com",
             "domain:speedtestconfig.com",
             "regexp:.*speedtest.*",
-            "regexp:.*ookla.*",
-            "regexp:.*\\.ooklaserver\\.net"
+            "regexp:.*ookla.*"
           ]
         },
         {
@@ -464,7 +464,7 @@
     },
     "youtube": {
       "title": "YouTube",
-      "detail": "geosite, основные домены, short links, API, ytimg и regexp для googlevideo/youtube.",
+      "detail": "geosite, основные домены, short links, API, ytimg и googlevideo.",
       "rules": [
         {
           "type": "field",
@@ -473,12 +473,12 @@
             "geosite:youtube",
             "domain:youtube.com",
             "domain:youtu.be",
+            "domain:yt.be",
+            "domain:withyoutube.com",
             "domain:youtube-nocookie.com",
             "domain:youtubei.googleapis.com",
             "domain:ytimg.com",
-            "regexp:.*\\.googlevideo\\.com",
-            "regexp:.*\\.youtube\\.com",
-            "regexp:.*\\.ytimg\\.com"
+            "domain:googlevideo.com"
           ]
         }
       ],
@@ -498,9 +498,9 @@
             "geosite:instagram",
             "domain:instagram.com",
             "domain:cdninstagram.com",
+            "domain:ig.me",
             "domain:threads.net",
-            "regexp:.*\\.instagram\\.com",
-            "regexp:.*\\.cdninstagram\\.com"
+            "domain:threads.com"
           ]
         }
       ],
@@ -520,9 +520,7 @@
             "geosite:whatsapp",
             "domain:whatsapp.com",
             "domain:whatsapp.net",
-            "domain:wa.me",
-            "regexp:.*\\.whatsapp\\.com",
-            "regexp:.*\\.whatsapp\\.net"
+            "domain:wa.me"
           ]
         }
       ],
@@ -542,16 +540,13 @@
             "geosite:facebook",
             "geosite:facebook-dev",
             "domain:facebook.com",
+            "domain:facebook.net",
             "domain:fb.com",
             "domain:fb.me",
             "domain:fbcdn.net",
             "domain:fbsbx.com",
             "domain:messenger.com",
-            "domain:m.me",
-            "domain:connect.facebook.net",
-            "regexp:.*\\.facebook\\.com",
-            "regexp:.*\\.fbcdn\\.net",
-            "regexp:.*\\.messenger\\.com"
+            "domain:m.me"
           ]
         }
       ],
@@ -572,10 +567,7 @@
             "domain:linkedin.com",
             "domain:lnkd.in",
             "domain:licdn.com",
-            "domain:linkedinstatic.com",
-            "regexp:.*\\.linkedin\\.com",
-            "regexp:.*\\.licdn\\.com",
-            "regexp:.*\\.linkedinstatic\\.com"
+            "domain:linkedinstatic.com"
           ]
         }
       ],
@@ -594,10 +586,7 @@
           "domain": [
             "domain:patreon.com",
             "domain:patreonusercontent.com",
-            "domain:patreoncommunity.com",
-            "regexp:.*\\.patreon\\.com",
-            "regexp:.*\\.patreonusercontent\\.com",
-            "regexp:.*\\.patreoncommunity\\.com"
+            "domain:patreoncommunity.com"
           ]
         }
       ],
@@ -617,10 +606,12 @@
             "geosite:github",
             "domain:github.com",
             "domain:github.io",
+            "domain:github.dev",
             "domain:githubassets.com",
             "domain:githubusercontent.com",
-            "regexp:.*\\.github\\.com",
-            "regexp:.*\\.githubusercontent\\.com"
+            "domain:githubcopilot.com",
+            "domain:githubstatus.com",
+            "domain:github.blog"
           ]
         }
       ],
@@ -677,12 +668,13 @@
           "domain": [
             "geosite:x",
             "domain:x.com",
+            "domain:x.ai",
+            "domain:grok.com",
             "domain:twitter.com",
             "domain:t.co",
             "domain:twimg.com",
-            "regexp:.*\\.twitter\\.com",
-            "regexp:.*\\.x\\.com",
-            "regexp:.*\\.twimg\\.com"
+            "domain:pscp.tv",
+            "domain:periscope.tv"
           ]
         }
       ],
@@ -704,10 +696,7 @@
             "domain:tiktokcdn.com",
             "domain:tiktokv.com",
             "domain:byteoversea.com",
-            "domain:ibytedtos.com",
-            "regexp:.*\\.tiktok\\.com",
-            "regexp:.*\\.tiktokcdn\\.com",
-            "regexp:.*\\.tiktokv\\.com"
+            "domain:ibytedtos.com"
           ]
         }
       ],
@@ -726,12 +715,13 @@
           "domain": [
             "geosite:netflix",
             "domain:netflix.com",
+            "domain:netflix.net",
             "domain:nflxext.com",
             "domain:nflximg.com",
+            "domain:nflximg.net",
             "domain:nflxso.net",
             "domain:nflxvideo.net",
-            "regexp:.*\\.netflix\\.com",
-            "regexp:.*\\.nflxvideo\\.net"
+            "domain:fast.com"
           ]
         }
       ],
@@ -751,9 +741,7 @@
             "geosite:cloudflare",
             "domain:cloudflare.com",
             "domain:cloudflare-dns.com",
-            "domain:workers.dev",
-            "regexp:.*\\.cloudflare\\.com",
-            "regexp:.*\\.workers\\.dev"
+            "domain:workers.dev"
           ]
         }
       ],
@@ -873,9 +861,6 @@
             "domain:torrser.org",
             "domain:booktracker.org",
             "domain:uniondht.org",
-            "regexp:.*\\.rutracker\\.(org|net|nl|cr|cc|ru|com)",
-            "regexp:.*\\.rutor\\.(org|info|is|ws|pro)",
-            "regexp:.*\\.kinozal\\.(tv|me|ws|guru)",
             "regexp:.*\\.nnm-?club\\..*"
           ]
         }
@@ -893,6 +878,7 @@
           "type": "field",
           "outboundTag": "proxy",
           "domain": [
+            "geosite:google-gemini",
             "domain:gemini.google.com",
             "domain:gemini.google",
             "domain:ai.google",
@@ -904,6 +890,14 @@
             "domain:cloudcode-pa.googleapis.com",
             "domain:firebasevertexai.googleapis.com",
             "domain:aiplatform.googleapis.com",
+            "domain:antigravity.google.com",
+            "domain:antigravity.google",
+            "domain:notebooklm.google",
+            "domain:notebooklm.google.com",
+            "domain:labs.google",
+            "domain:deepmind.google",
+            "domain:jules.google.com",
+            "domain:g.co",
             "domain:oauth2.googleapis.com",
             "domain:accounts.google.com",
             "domain:ogs.google.com",
@@ -912,8 +906,7 @@
             "domain:fonts.gstatic.com",
             "domain:lh3.googleusercontent.com",
             "domain:play.google.com",
-            "domain:workspace.google.com",
-            "geosite:google-gemini"
+            "domain:workspace.google.com"
           ]
         }
       ],
@@ -924,29 +917,18 @@
     },
     "nintendoEshop": {
       "title": "Nintendo eShop",
-      "detail": "17 hostnames для eShop, Nemo, Dragons, D4C, CDN и Vermillion.",
+      "detail": "geosite:nintendo и корневые домены Nintendo eShop, CDN и сервисов Switch / Switch 2.",
       "rules": [
         {
           "type": "field",
           "outboundTag": "proxy",
           "domain": [
-            "domain:bugyo.hac.lp1.eshop.nintendo.net",
-            "domain:nemof.hac.lp1.nemo.srv.nintendo.net",
-            "domain:dragons.hac.lp1.dragons.nintendo.net",
-            "domain:dragonst.hac.lp1.dragons.nintendo.net",
-            "domain:tigers.hac.lp1.dragons.nintendo.net",
-            "domain:atumn.hac.lp1.d4c.nintendo.net",
-            "domain:aqua.hac.lp1.d4c.nintendo.net",
-            "domain:tagaya.hac.lp1.eshop.nintendo.net",
-            "domain:beach.hac.lp1.eshop.nintendo.net",
-            "domain:pearljam.hac.lp1.eshop.nintendo.net",
-            "domain:pushmo.hac.lp1.eshop.nintendo.net",
-            "domain:superfly.hac.lp1.d4c.nintendo.net",
-            "domain:veer.hac.lp1.d4c.nintendo.net",
-            "domain:atum.hac.lp1.d4c.nintendo.net",
-            "domain:idbe-hac.cdn.nintendo.net",
-            "domain:gw.hac.lp1.vermillion.srv.nintendo.net",
-            "domain:pegasus.hac.lp1.pegasus.srv.nintendo.net"
+            "geosite:nintendo",
+            "domain:nintendo.net",
+            "domain:nintendo.com",
+            "domain:nintendowifi.net",
+            "domain:nintendo.eu",
+            "domain:nintendo.co.jp"
           ]
         }
       ],
@@ -1003,7 +985,6 @@
             "domain:com-x.life",
             "domain:shokoanime.com",
             "domain:anidb.net",
-            "domain:api.anidb.net",
             "domain:anidub.com",
             "domain:anilibria.app",
             "domain:mangabook.org"
@@ -1103,7 +1084,6 @@
             "domain:gambody.com",
             "domain:autodesk.com",
             "domain:digitect.ch",
-            "domain:cdn.craft.cloud",
             "domain:craft.cloud"
           ]
         }
@@ -1193,7 +1173,7 @@
     },
     "dockerRegistries": {
       "title": "Docker: контейнеры и реестры",
-      "detail": "Docker Hub, GHCR и LinuxServer. Общие CDN не включены; при необходимости добавляйте точные домены загрузки из журнала.",
+      "detail": "Docker Hub, GHCR, LinuxServer, Quay, GCR и реестры Kubernetes. Общие CDN не включены.",
       "icon": {
         "type": "svg",
         "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><rect fill=\"none\" stroke=\"currentColor\" x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M7 8h10M7 12h10M7 16h6\"/></svg>"
@@ -1205,8 +1185,12 @@
           "domain": [
             "domain:docker.io",
             "domain:docker.com",
+            "domain:dockerstatic.com",
             "domain:ghcr.io",
-            "domain:lscr.io"
+            "domain:lscr.io",
+            "domain:quay.io",
+            "domain:gcr.io",
+            "domain:k8s.io"
           ]
         }
       ]
