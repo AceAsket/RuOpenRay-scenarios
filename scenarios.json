@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "RuOpenRay scenarios",
-  "version": "2026-12-03-routing-audit",
+  "version": "2026-12-05-gaming-presets",
   "description": "Official updateable routing scenarios for RuOpenRay.",
   "scenarios": {
     "ruMinimal": {
@@ -1246,6 +1246,85 @@
           "domain": [
             "domain:cloudfront.net",
             "domain:cloudflarestorage.com"
+          ]
+        }
+      ]
+    },
+    "playstation": {
+      "title": "Sony / PlayStation Network",
+      "detail": "PlayStation Store, PSN, учётные записи Sony Interactive Entertainment и CDN загрузок.",
+      "icon": {
+        "type": "svg",
+        "svg": "<svg class=\"brand-icon\" viewBox=\"0 0 24 24\" focusable=\"false\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#003791\"></rect><path fill=\"#fff\" d=\"M9.5 5.2v12.4l2.4.8V8.4c0-.6.3-.9.8-.8c.5.1.8.5.8 1.1v3.7c1.8.9 3.3.1 3.3-2.2c0-2.1-1.1-3.3-3.4-4L9.5 5.2zm-1.1 9.5l-3.7 1.3c-1.2.4-1.5 1.3-.4 1.8c1 .4 2.4.4 3.5 0l.6-.2v-1.5l-.9.3c-.5.2-1 .1-1.1-.1c-.1-.2.1-.4.6-.6l1.4-.5v-1.5zm10.2.3c-1.3-.4-2.8-.4-4.1.1l-1.5.5v1.6l2.4-.9c.6-.2 1.2-.2 1.4.1c.2.2-.1.5-.7.7l-3.1 1.1v1.6l4.7-1.7c1.6-.6 2.1-1.5.9-2.1z\"></path></svg>"
+      },
+      "rules": [
+        {
+          "type": "field",
+          "outboundTag": "proxy",
+          "domain": [
+            "domain:playstation.com",
+            "domain:playstation.net",
+            "domain:playstation.org",
+            "domain:playstation.co.jp",
+            "domain:sonyentertainmentnetwork.com",
+            "domain:sie.com",
+            "domain:scea.com",
+            "domain:scee.com",
+            "domain:scej.jp",
+            "domain:sony.com",
+            "domain:sony.net",
+            "domain:gaikai.com"
+          ]
+        }
+      ]
+    },
+    "riotGames": {
+      "title": "Riot Games / Valorant / LoL",
+      "detail": "Riot Client, Valorant, League of Legends, TFT, CDN и сервисы авторизации.",
+      "icon": {
+        "type": "svg",
+        "svg": "<svg class=\"brand-icon\" viewBox=\"0 0 24 24\" focusable=\"false\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#d13639\"></rect><path fill=\"#fff\" d=\"M12.7 5.2L5 8.8l1.6 6.7h1.9l-.5-4.3l1-.4l.8 4.7h2l-.4-5.4l1.1-.5l.6 5.9h2.2l-.3-6.8l1.2-.5l.4 7.3H19V7.8l-6.3-2.6zm-4.1 11.4l8.8 1.5l1.6-.7v-1.2H8.6v.4z\"></path></svg>"
+      },
+      "rules": [
+        {
+          "type": "field",
+          "outboundTag": "proxy",
+          "domain": [
+            "domain:riotgames.com",
+            "domain:riotcdn.net",
+            "domain:rgpub.io",
+            "domain:riot.com",
+            "domain:pvp.net",
+            "domain:leagueoflegends.com",
+            "domain:lolstatic.com",
+            "domain:lolesports.com",
+            "domain:playvalorant.com",
+            "domain:valorant.com",
+            "domain:teamfighttactics.com",
+            "domain:playruneterra.com",
+            "domain:riotforgegames.com"
+          ]
+        }
+      ]
+    },
+    "bungie": {
+      "title": "Bungie / Destiny 2 / Marathon",
+      "detail": "Сервисы Bungie, Destiny 2 API, магазин и Marathon.",
+      "icon": {
+        "type": "svg",
+        "svg": "<svg class=\"brand-icon\" viewBox=\"0 0 24 24\" focusable=\"false\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#171b22\"></rect><path fill=\"#38bdf8\" d=\"M12 4.2l7 4v7.6l-7 4l-7-4V8.2l7-4zm0 2.5L7.2 9.4v5.2l4.8 2.7l4.8-2.7V9.4L12 6.7z\"></path><circle cx=\"12\" cy=\"12\" r=\"2.1\" fill=\"#fff\"></circle></svg>"
+      },
+      "rules": [
+        {
+          "type": "field",
+          "outboundTag": "proxy",
+          "domain": [
+            "domain:bungie.net",
+            "domain:bungie.com",
+            "domain:bungiestore.com",
+            "domain:bungie.org",
+            "domain:destinythegame.com",
+            "domain:marathonthegame.com"
           ]
         }
       ]
